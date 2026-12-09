@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101326">
+<title>THE LIAR — Logic Puzzle</title>
+<style>
+:root{--bg:#101326;--panel:#1a1e36;--panel2:#222744;--gold:#f4c66a;--muted:#a8aec8;--text:#f5f3ff;--red:#ef6b78;--blue:#7ba8ff;--green:#77d6b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#34395f 0,#171a31 48%,#0d1020 100%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.app{max-width:520px;margin:auto;padding:18px 16px 28px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:4px;font-size:14px;color:var(--gold)}.top-actions{display:flex;gap:8px}.iconbtn{border:1px solid #3b4265;background:#1b203b;color:#e8eaff;border-radius:12px;width:42px;height:40px;font-size:17px}
+.hero{text-align:center;padding:25px 0 17px}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:800}.hero h1{font-size:clamp(36px,10vw,52px);line-height:1;margin:8px 0 7px;letter-spacing:3px}.hero p{margin:0;color:var(--muted);font-size:13px}
+.status{display:flex;justify-content:space-between;align-items:center;background:#1b203a;border:1px solid #303858;padding:11px 14px;border-radius:14px;font-size:12px;color:var(--muted)}.status strong{color:var(--text);font-size:14px}
+.progress{height:5px;background:#2c3150;border-radius:8px;margin:12px 2px 19px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#e9a84d,#ffe09a);width:10%;transition:width .3s}
+.story{text-align:center;color:#c7cbe0;font-size:13px;line-height:1.5;margin:0 auto 15px;max-width:390px}
+.rules{background:#171c34;border:1px solid #343b60;border-radius:14px;padding:12px 14px;margin-bottom:16px;text-align:center}.rules b{color:var(--gold)}.rules small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.clues{display:grid;gap:9px;margin-bottom:16px}.clue{display:flex;align-items:center;gap:11px;background:linear-gradient(110deg,#202642,#191e37);border:1px solid #343c60;border-radius:13px;padding:11px 13px;min-height:58px}.clue-letter{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:900;color:#11162b;flex:none}.clue:nth-child(1) .clue-letter{background:#f08a92}.clue:nth-child(2) .clue-letter{background:#82adff}.clue:nth-child(3) .clue-letter{background:#7ddbb8}.clue p{font-size:13px;margin:0;line-height:1.4}.clue em{font-style:normal;color:var(--gold);font-weight:700}
+.prompt{text-align:center;color:var(--muted);font-size:12px;margin:0 0 11px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}.door{background:transparent;border:0;padding:0;color:var(--text);min-width:0}.door-art{height:138px;border-radius:13px 13px 8px 8px;border:2px solid #8b6847;background:linear-gradient(90deg,#533c38,#7b5543 18%,#573b37 50%,#8a6247 82%,#4b3433);position:relative;box-shadow:inset 0 0 0 5px #2c2637, inset 0 0 0 7px #b18a5a,0 8px 18px #080a16;transition:.16s;overflow:hidden}.door-art:before{content:"";position:absolute;inset:15px 12px;border:2px solid #b68a55;border-radius:5px;box-shadow:inset 0 0 0 3px #4d3735}.door-art:after{content:"";position:absolute;top:50%;right:13px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px #f6cf75}.door-symbol{position:absolute;z-index:1;top:25px;left:0;right:0;text-align:center;font-size:29px;color:#e6c38c;text-shadow:0 2px 4px #241a1c}.door-label{display:block;margin-top:8px;font-size:12px;font-weight:800;letter-spacing:2px;color:#d7d9e8}.door:active .door-art{transform:scale(.97)}.door.selected .door-art{border-color:var(--gold);box-shadow:0 0 0 3px #f4c66a33,0 8px 20px #080a16}.door:disabled{opacity:.75}
+.controls{display:flex;gap:9px}.action{border:0;border-radius:12px;padding:13px 12px;font-weight:800;font-size:13px}.check{flex:1;background:linear-gradient(135deg,#f8d27f,#e7a84e);color:#251a20}.hint{background:#282e4c;color:#e6e9ff;border:1px solid #41496d;padding-inline:16px}.feedback{display:none;margin-top:13px;border-radius:13px;padding:13px 14px;font-size:13px;line-height:1.45}.feedback.show{display:block}.feedback.good{background:#16372f;border:1px solid #347d66;color:#c9ffea}.feedback.bad{background:#3a202e;border:1px solid #854353;color:#ffd8df}.next{display:none;margin-top:10px;width:100%;background:#eac16c;color:#241b1d}.next.show{display:block}
+.footer{margin-top:auto;padding-top:22px;text-align:center;color:#717895;font-size:10px;letter-spacing:1px}
+.overlay{position:fixed;inset:0;background:#080a16d9;display:none;place-items:center;padding:20px;z-index:5}.overlay.show{display:grid}.modal{width:min(100%,390px);background:#1c223d;border:1px solid #454d74;border-radius:20px;padding:23px;text-align:center;box-shadow:0 20px 60px #0009}.modal h2{margin:0 0 8px;color:var(--gold)}.modal p{color:#c5c9dd;font-size:13px;line-height:1.5}.modal button{margin-top:8px}
+@media(max-width:360px){.app{padding:14px 12px}.door-art{height:120px}.clue p{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="app">
+ <header class="top"><div class="brand">◈ THE LIAR</div><div class="top-actions"><button class="iconbtn" id="musicBtn" aria-label="Toggle music">♫</button><button class="iconbtn" id="soundBtn" aria-label="Toggle sound">🔊</button></div></header>
+ <section class="hero"><div class="eyebrow">A GAME OF LOGIC</div><h1>THE LIAR</h1><p>Three doors. Three statements. One truth.</p></section>
+ <section class="status"><span>LEVEL <strong id="levelNum">01</strong></span><span>⭐ <strong id="score">0</strong></span><span id="solvedCount">0 / 10 SOLVED</span></section>
+ <div class="progress"><span id="progressBar"></span></div>
+ <p class="story" id="story">An old vault stands before you. One door hides the key. Read every statement carefully.</p>
+ <div class="rules"><b>ONLY ONE STATEMENT IS TRUE.</b><small>The other two statements are lies. Find the door hiding the key.</small></div>
+ <section class="clues" id="clues"></section>
+ <p class="prompt">Which door hides the key?</p>
+ <section class="doors">
+  <button class="door" data-door="A"><span class="door-art"><span class="door-symbol">✦</span></span><span class="door-label">DOOR A</span></button>
+  <button class="door" data-door="B"><span class="door-art"><span class="door-symbol">☾</span></span><span class="door-label">DOOR B</span></button>
+  <button class="door" data-door="C"><span class="door-art"><span class="door-symbol">◆</span></span><span class="door-label">DOOR C</span></button>
+ </section>
+ <div class="controls"><button class="action check" id="checkBtn">CHECK ANSWER</button><button class="action hint" id="hintBtn">💡 HINT</button></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <button class="action next" id="nextBtn">NEXT LEVEL →</button>
+ <footer class="footer">THINK CAREFULLY • TRUST NO ONE</footer>
+</main>
+<div class="overlay" id="modal"><div class="modal"><h2 id="modalTitle">A LITTLE HELP</h2><p id="modalText"></p><button class="action check" id="modalBtn">GOT IT</button></div></div>
+<script>
+const levels = [
+ {story:'The first vault is quiet. The golden key is hidden behind one of these doors.',clues:['The key is behind Door B.', 'The key is behind Door C.', 'The key is behind Door C.'],answer:'B',why:'Test each possible location: A: 0, B: 1, C: 2 true statements. Only Door B gives exactly one true statement.'},
+ {story:'A message is scratched into the stone. Only one statement tells the truth.',clues:['The key is NOT behind Door B.', 'The key is behind Door A.', 'The key is behind Door A.'],answer:'C',why:'Test each possible location: A: 3, B: 0, C: 1 true statements. Only Door C gives exactly one true statement.'},
+ {story:'Three guards point toward different parts of the chamber. Trust the rule, not the guards.',clues:['The key is behind Door C.', 'The key is behind Door C.', 'The key is behind Door B.'],answer:'B',why:'Test each possible location: A: 0, B: 1, C: 2 true statements. Only Door B gives exactly one true statement.'},
+ {story:'The next chamber has a trick inscription. Check all three statements.',clues:['The key is NOT behind Door C.', 'The key is NOT behind Door A.', 'The key is NOT behind Door A.'],answer:'A',why:'Test each possible location: A: 1, B: 3, C: 2 true statements. Only Door A gives exactly one true statement.'},
+ {story:'A strange symbol glows above the doors. The one-truth rule still applies.',clues:['The key is NOT behind Door A.', 'The key is NOT behind Door C.', 'The key is NOT behind Door C.'],answer:'C',why:'Test each possible location: A: 2, B: 3, C: 1 true statements. Only Door C gives exactly one true statement.'},
+ {story:'The vault keeper left three claims. One—and only one—matches reality.',clues:['The key is NOT behind Door B.', 'The key is NOT behind Door B.', 'The key is NOT behind Door A.'],answer:'B',why:'Test each possible location: A: 2, B: 1, C: 3 true statements. Only Door B gives exactly one true statement.'},
+ {story:'The floor is beginning to rumble. Find the only door that makes one statement true.',clues:['The key is behind Door C.', 'The key is NOT behind Door A.', 'The key is NOT behind Door C.'],answer:'A',why:'Test each possible location: A: 1, B: 2, C: 2 true statements. Only Door A gives exactly one true statement.'},
+ {story:'A final guard challenges you with three statements. Test every possibility.',clues:['The key is NOT behind Door B.', 'The key is NOT behind Door A.', 'The key is NOT behind Door B.'],answer:'B',why:'Test each possible location: A: 2, B: 1, C: 3 true statements. Only Door B gives exactly one true statement.'},
+ {story:'The last corridor is lined with mirrors. Do not let the wording distract you.',clues:['The key is NOT behind Door C.', 'The key is behind Door A.', 'The key is behind Door A.'],answer:'B',why:'Test each possible location: A: 3, B: 1, C: 0 true statements. Only Door B gives exactly one true statement.'},
+ {story:'The master vault is sealed. Solve this final test to claim the key.',clues:['The key is behind Door B.', 'The key is behind Door B.', 'The key is NOT behind Door A.'],answer:'C',why:'Test each possible location: A: 0, B: 3, C: 1 true statements. Only Door C gives exactly one true statement.'},
+];
+// Each level is verified at runtime. The answer is the only location producing exactly one true claim.
+function statementTruth(text,door){const m=text.match(/(NOT )?behind Door ([ABC])/);if(!m)return false;return m[1]?door!==m[2]:door===m[2]}
+function verify(level){const counts=["A","B","C"].map(d=>level.clues.filter(c=>statementTruth(c,d)).length);const winners=["A","B","C"].filter((d,i)=>counts[i]===1);return winners.length===1?winners[0]:null}
+const validLevels = levels.map((l,i)=>({...l,answer:verify(l)})).filter(l=>l.answer);
+let current=0,selected=null,score=0,solved=0,hintUsed=false,musicOn=true,soundOn=true,audioCtx=null,musicTimer=null;
+const $=id=>document.getElementById(id);
+function audio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
+function tone(freq,duration=0.14,type="sine",volume=.045,delay=0){if(!soundOn)return;try{const c=audio(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,c.currentTime+delay);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+delay+duration);o.connect(g);g.connect(c.destination);o.start(c.currentTime+delay);o.stop(c.currentTime+delay+duration)}catch(e){}}
+function effect(kind){if(kind==="tap")tone(520,.07,"triangle",.025);if(kind==="wrong"){tone(190,.2,"sawtooth",.035);tone(145,.25,"sawtooth",.025,.13)}if(kind==="win"){tone(523,.16,"sine",.04);tone(659,.18,"sine",.04,.13);tone(784,.28,"sine",.04,.27)}}
+function startMusic(){stopMusic();if(!musicOn)return;try{audio();let n=0;musicTimer=setInterval(()=>{if(!musicOn)return;const notes=[110,146.83,164.81,130.81];tone(notes[n%4],.65,"sine",.012);n++},850)}catch(e){}}
+function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null}
+function render(){const l=validLevels[current];$("levelNum").textContent=String(current+1).padStart(2,"0");$("score").textContent=score;$("solvedCount").textContent=`${solved} / ${validLevels.length} SOLVED`;$("progressBar").style.width=`${(current/validLevels.length)*100}%`;$("story").textContent=l.story;$("clues").innerHTML=l.clues.map((c,i)=>`<div class="clue"><span class="clue-letter">${"ABC"[i]}</span><p>${c.replace(/Door ([ABC])/g,'Door <em>$1</em>')}</p></div>`).join("");selected=null;document.querySelectorAll(".door").forEach(b=>{b.classList.remove("selected");b.disabled=false});$("feedback").className="feedback";$("feedback").textContent="";$("nextBtn").classList.remove("show");$("checkBtn").disabled=false;hintUsed=false}
+document.querySelectorAll(".door").forEach(b=>b.addEventListener("click",()=>{if($("checkBtn").disabled)return;selected=b.dataset.door;document.querySelectorAll(".door").forEach(x=>x.classList.toggle("selected",x===b));effect("tap")}));
+$("checkBtn").addEventListener("click",()=>{if(!selected){showModal("CHOOSE A DOOR","Tap Door A, B or C first. Then check your answer.");return}const l=validLevels[current],fb=$("feedback");if(selected===l.answer){fb.className="feedback show good";fb.innerHTML=`✓ Correct! Door ${selected} hides the key.<br>${l.why}`;if(!hintUsed){score+=100;solved++}effect("win");$("nextBtn").classList.add("show");$("checkBtn").disabled=true;document.querySelectorAll(".door").forEach(b=>b.disabled=true);$("progressBar").style.width=`${((current+1)/validLevels.length)*100}%`}else{fb.className="feedback show bad";fb.textContent="Not this door. Re-check the three statements. Exactly one must be true.";effect("wrong")}});
+$("hintBtn").addEventListener("click",()=>{hintUsed=true;showModal("HINT","Try each door as the possible hiding place. Count how many statements become true. The correct door makes the count exactly ONE.")});
+$("nextBtn").addEventListener("click",()=>{if(current<validLevels.length-1){current++;render()}else{showModal("YOU SOLVED THE VAULT!","You completed the available puzzle set. Your score: "+score+" points. More chambers can be added in the next update.");current=0;render()}});
+function showModal(title,msg){$("modalTitle").textContent=title;$("modalText").textContent=msg;$("modal").classList.add("show")}
+$("modalBtn").addEventListener("click",()=>{$("modal").classList.remove("show")});
+$("musicBtn").addEventListener("click",()=>{musicOn=!musicOn;$("musicBtn").style.opacity=musicOn?"1":".45";if(musicOn)startMusic();else stopMusic()});
+$("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊":"🔇";if(soundOn)effect("tap")});
+document.addEventListener("pointerdown",()=>{if(musicOn&&!audioCtx)startMusic()},{once:true});
+render();
+</script>
+</body></html>
